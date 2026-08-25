@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Weather Tracker</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    
+
+    <div class="sky-background">
+
+        <div class="sun"></div>
+
+        <div class="cloud cloud-one">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="cloud cloud-two">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="cloud cloud-three">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="cloud cloud-four">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="cloud cloud-five">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="cloud cloud-six">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+
+
+
+    <main class="weather-container">
+
+
+        <!-- TITLE -->
+
+        <h1>
+            🌦️ Weather Tracker
+        </h1>
+
+
+
+        <div class="search-section">
+
+            <div class="search-wrapper">
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city name..."
+                    autocomplete="off"
+                >
+
+                <div
+                    id="suggestions"
+                    class="suggestions hidden"
+                ></div>
+
+            </div>
+
+
+            <button id="searchButton">
+                🔍 Search
+            </button>
+
+        </div>
+
+
+
+        <p
+            id="weatherMessage"
+            class="message"
+        ></p>
+
+
+
+        <div class="controls">
+
+            <button id="unitButton">
+                🌡️ °C
+            </button>
+
+            <button id="refreshButton">
+                🔄 Refresh
+            </button>
+
+        </div>
+
+
+
+        <section
+            id="weatherCard"
+            class="weather-card hidden"
+        >
+
+            <div class="weather-header">
+
+                <div>
+
+                    <h2 id="cityName"></h2>
+
+                    <p id="lastUpdated"></p>
+
+                </div>
+
+
+                <button
+                    id="favoriteButton"
+                    class="favorite-button"
+                >
+                    ☆
+                </button>
+
+            </div>
+
+
+
+            <div
+                id="weatherIcon"
+                class="weather-icon"
+            >
+                ☀️
+            </div>
+
+
+
+            <h3 id="temperature">
+                30°C
+            </h3>
+
+
+            <p
+                id="weatherCondition"
+                class="condition"
+            >
+                Sunny
+            </p>
+
+
+            <div class="weather-details">
+
+
+                <div class="detail-box">
+
+                    <span>💧</span>
+
+                    <p>
+                        Humidity
+                    </p>
+
+                    <strong id="humidity">
+                        60%
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>💨</span>
+
+                    <p>
+                        Wind
+                    </p>
+
+                    <strong id="windSpeed">
+                        12 km/h
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>🌧️</span>
+
+                    <p>
+                        Precipitation
+                    </p>
+
+                    <strong id="precipitation">
+                        10%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <button id="saveCityButton">
+                ➕ Save City
+            </button>
+
+        </section>
+
+
+        <section
+            id="graphSection"
+            class="graph-section hidden"
+        >
+
+            <h2>
+                📈 Temperature Forecast
+            </h2>
+
+
+            <div class="graph-container">
+
+                <svg
+                    id="temperatureGraph"
+                    viewBox="0 0 700 300"
+                    preserveAspectRatio="none"
+                >
+
+                    <line
+                        x1="50"
+                        y1="30"
+                        x2="50"
+                        y2="250"
+                        class="graph-axis"
+                    ></line>
+
+
+                    <line
+                        x1="50"
+                        y1="250"
+                        x2="680"
+                        y2="250"
+                        class="graph-axis"
+                    ></line>
+
+
+                    <polyline
+                        id="graphLine"
+                        points=""
+                        class="graph-line"
+                    ></polyline>
+
+
+                    <polygon
+                        id="graphArea"
+                        points=""
+                        class="graph-area"
+                    ></polygon>
+
+
+                    <g id="graphPoints"></g>
+
+                </svg>
+
+            </div>
+
+
+            <div
+                id="graphLabels"
+                class="graph-labels"
+            ></div>
+
+        </section>
+
+
+        <section
+            id="forecastSection"
+            class="forecast-section hidden"
+        >
+
+            <h2>
+                📅 7-Day Forecast
+            </h2>
+
+
+            <div
+                id="forecastContainer"
+                class="forecast-container"
+            ></div>
+
+        </section>
+
+
+      
+
+        <section class="recent-section">
+
+            <div class="section-heading">
+
+                <h2>
+                    🕒 Recent Searches
+                </h2>
+
+
+                <button
+                    id="clearRecentButton"
+                    class="small-button"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div
+                id="recentCitiesList"
+                class="recent-cities"
+            ></div>
+
+        </section>
+
+
+
+
+        <section class="saved-cities-section">
+
+            <div class="section-heading">
+
+                <h2>
+                    ⭐ Saved Cities
+                </h2>
+
+
+                <button
+                    id="clearAllButton"
+                    class="clear-button"
+                >
+                    🗑️ Clear All
+                </button>
+
+            </div>
+
+
+            <div id="savedCitiesList"></div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
